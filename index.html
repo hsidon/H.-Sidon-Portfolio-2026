@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helen Sidon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6E3D8;
+    --card:#FFFFFF;
+    --ink:#2E2A22;
+    --ink-soft:#5C5646;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    position:relative;
+    background:#FCF9E9;
+    color:var(--ink);
+    font-family:'EB Garamond', serif;
+    font-size:17px;
+    line-height:1.65;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:0.05;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:60px 22px 100px;position:relative;z-index:1;}
+
+  /* ---------- LETTERHEAD (outside cards) ---------- */
+  .letterhead{
+    text-align:center;
+    margin-bottom:46px;
+  }
+  .note-card{
+    max-width:340px;
+    margin:0 auto 30px;
+    background:var(--card);
+    border:1px solid rgba(46,42,34,0.3);
+    border-radius:1px;
+    padding:12px 20px;
+    text-align:center;
+    box-shadow:0 1px 1px rgba(46,42,34,0.06), 2px 3px 8px rgba(46,42,34,0.12);
+  }
+  .note-card p{
+    margin:0;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:14px;
+    letter-spacing:0.02em;
+    color:#4A5738;
+  }
+  .letterhead h1{
+    color:#8A6A1E;
+    margin:0 0 10px;
+  }
+  .letterhead .address-block{color:#7E9269;}
+  .letterhead .rule{background:#7E9269;opacity:0.4;}
+  .linkedin-line{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.1em;
+    color:#7E9269;
+    text-decoration:none;
+    border-bottom:1px solid rgba(126,146,105,0.4);
+    padding-bottom:2px;
+    display:inline-block;
+    margin:14px auto 0;
+  }
+  .linkedin-line:hover{opacity:0.7;}
+
+  .card{
+    background:var(--card);
+    border:3px solid var(--border-color, #A9C4A0);
+    border-radius:1px;
+    padding:44px 40px;
+    margin-bottom:38px;
+    box-shadow:
+      0 1px 1px rgba(46,42,34,0.06),
+      3px 6px 14px rgba(46,42,34,0.18);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:8px;
+    border:1px solid var(--border-color, #A9C4A0);
+    opacity:0.45;
+    pointer-events:none;
+    z-index:1;
+  }
+  .card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:0.07;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+    z-index:0;
+  }
+  .card-inner{position:relative;z-index:2;}
+
+  .printed{text-shadow:0 1px 0 rgba(255,255,255,0.6), 0 -0.5px 0 rgba(0,0,0,0.1);}
+
+  .motif{display:block;margin:0 auto 18px;height:64px;}
+
+  .eyebrow{
+    display:block;text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;font-size:13px;
+    letter-spacing:0.28em;text-transform:uppercase;
+    color:var(--border-color, #7E9269);
+    margin-bottom:10px;
+    text-shadow:0 1px 0 rgba(255,255,255,0.6), 0 -0.5px 0 rgba(0,0,0,0.1);
+  }
+
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;font-size:46px;text-align:center;
+    letter-spacing:0.03em;text-transform:uppercase;
+    margin:0 0 6px;
+    text-shadow:0 1px 0 rgba(255,255,255,0.6), 0 -0.5px 0 rgba(0,0,0,0.12);
+  }
+  .script-tagline{
+    display:block;text-align:center;
+    font-family:'Petit Formal Script', cursive;
+    font-size:24px;color:var(--ink-soft);
+    margin:2px 0 22px;
+  }
+  .rule{width:70px;height:1px;background:var(--ink-soft);opacity:0.4;margin:0 auto 22px;}
+  .address-block{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;font-size:14px;
+    letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--ink-soft);line-height:2;
+  }
+  .address-block a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;}
+
+  h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;font-size:28px;text-align:center;
+    letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--border-color, #7E9269);
+    margin:0 0 8px;
+    text-shadow:0 1px 0 rgba(255,255,255,0.6), 0 -0.5px 0 rgba(0,0,0,0.1);
+  }
+  .venture-status{
+    display:block;text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;font-weight:500;font-size:15px;
+    letter-spacing:0.1em;
+    color:var(--ink-soft);
+    margin:0 0 28px;
+  }
+  .section-sub{
+    text-align:center;
+    font-family:'Petit Formal Script', cursive;
+    font-size:19px;color:var(--ink-soft);
+    margin:0 0 28px;
+  }
+
+  .entry{padding:18px 0;border-top:1px solid rgba(46,42,34,0.15);}
+  .entry:first-of-type{border-top:none;padding-top:0;}
+  .entry-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    flex-wrap:wrap;gap:6px;margin-bottom:2px;
+  }
+  .entry-head h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;font-size:21px;margin:0;letter-spacing:0.01em;
+    text-shadow:0 1px 0 rgba(255,255,255,0.5), 0 -0.5px 0 rgba(0,0,0,0.08);
+  }
+  .entry-date{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;font-weight:500;font-size:15px;
+    color:var(--ink-soft);white-space:nowrap;
+  }
+  .entry-role{font-style:italic;font-size:15.5px;color:var(--ink-soft);margin:0 0 10px;}
+  .entry ul{margin:0;padding-left:20px;}
+  .entry li{margin-bottom:6px;font-size:15.5px;}
+  .entry li:last-child{margin-bottom:0;}
+
+  .project{text-align:center;padding:14px 0 26px;}
+  .project:last-child{padding-bottom:0;}
+  .project-tag{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;font-size:12.5px;
+    letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--border-color, #C1703C);margin-bottom:6px;
+  }
+  .project h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;font-size:25px;letter-spacing:0.02em;margin:0 0 10px;
+    text-shadow:0 1px 0 rgba(255,255,255,0.5), 0 -0.5px 0 rgba(0,0,0,0.08);
+  }
+  .project h3 a{
+    color:inherit;
+    text-decoration:none;
+    border-bottom:1px solid var(--border-color, #C1703C);
+    padding-bottom:2px;
+  }
+  .project h3 a:hover{opacity:0.7;}
+  .project p{max-width:480px;margin:0 auto 12px;font-size:15.5px;color:var(--ink-soft);}
+  .project-divider{width:34px;height:1px;background:var(--border-color,#C1703C);opacity:0.5;margin:0 auto 26px;}
+
+  .chip-group{margin-bottom:26px;text-align:center;}
+  .chip-group:last-child{margin-bottom:0;}
+  .chip-group h4{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;font-size:14px;
+    letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--border-color,#B8862E);margin:0 0 12px;
+  }
+  .chip-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;}
+  .chip{font-family:'EB Garamond', serif;font-style:italic;font-size:15px;color:var(--ink);}
+  .chip:not(:last-child)::after{content:"\00B7";margin-left:12px;color:var(--border-color,#B8862E);}
+
+  footer{text-align:center;padding-top:10px;}
+  .plate{
+    display:inline-block;
+    font-family:'Cormorant Garamond', serif;
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-soft);opacity:0.7;margin-bottom:14px;
+  }
+  footer .contact{font-family:'Cormorant Garamond', serif;font-weight:600;font-size:15px;letter-spacing:0.08em;}
+  footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);}
+
+  ::selection{background:#C9722E;color:#FBF7EC;}
+  @media (max-width:600px){
+    h1{font-size:34px;}
+    .card{padding:32px 22px;}
+    .entry-head{flex-direction:column;align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="note-card">
+    <p>6-Month Medical Leave to Delay Graduation Date to August 4th, 2026</p>
+  </div>
+
+  <div class="letterhead">
+    <span class="eyebrow">New York, New York</span>
+    <h1>Helen Sidon</h1>
+    <div class="rule"></div>
+    <div class="address-block">
+      University of Michigan &middot; School of Information<br>
+      <a href="mailto:hsidon@umich.edu">hsidon@umich.edu</a>
+    </div>
+    <a href="https://www.linkedin.com/in/helen-sidon7" target="_blank" rel="noopener" class="linkedin-line">linkedin.com/in/helen-sidon7</a>
+  </div>
+
+  <section class="card" style="--border-color:#C1703C;">
+    <div class="card-inner">
+      <h2>Ventures</h2>
+      <span class="venture-status">In Progress</span>
+
+      <div class="project">
+        <p class="project-tag">Co-Founder</p>
+        <h3><a href="https://praise.global" target="_blank" rel="noopener">praise.global</a></h3>
+        <p>A discovery platform for worship and sermon content.</p>
+      </div>
+      <div class="project-divider"></div>
+      <div class="project">
+        <p class="project-tag">Co-Founder</p>
+        <h3><a href="https://rashoffs.com" target="_blank" rel="noopener">Rashoff's Fiberglass Remover</a></h3>
+        <p>A consumer product for safely removing fiberglass splinters from skin, built for contractors, boat owners, and anyone who works with the material.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="--border-color:#E4B73E;">
+    <div class="card-inner">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>University of Michigan, Ann Arbor</h3>
+          <span class="entry-date">2022 &ndash; 2026</span>
+        </div>
+        <p class="entry-role">B.S., Information Analysis, School of Information</p>
+        <ul><li>Cumulative GPA 3.91 / 4.00, University Honors</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="--border-color:#8C9A64;">
+    <div class="card-inner">
+      <h2>Work Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>J.P. Morgan, U.S. Private Bank</h3>
+          <span class="entry-date">Jun &ndash; Aug 2025</span>
+        </div>
+        <p class="entry-role">Summer Analyst &middot; New York, NY</p>
+        <ul>
+          <li>Supported senior advisors across banking, investing, lending, and trust and estate capabilities for high and ultra-high-net-worth clients</li>
+          <li>Prepared more than 60 client-ready portfolio review decks, synthesizing performance and risk metrics into clear takeaways</li>
+          <li>Delivered weekly presentations to senior leaders on Private Bank investment products, plus daily market and macro summaries</li>
+          <li>Automated financial entry and brokerage revenue analysis with Python</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>WordPress Engine</h3>
+          <span class="entry-date">Feb 2023 &ndash; Jan 2025</span>
+        </div>
+        <p class="entry-role">Business and Data Analyst &middot; Austin, TX</p>
+        <ul>
+          <li>Built data-processing workflows in Python and SQL to reconcile disorganized subsidiary-to-parent account relationships against Dun &amp; Bradstreet records</li>
+          <li>Rebuilt and standardized account hierarchies and classifications in Salesforce to improve data quality</li>
+          <li>Ran daily syncs with more than 10 sales teams on analytical findings, system issues, and data-cleansing work</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Erica Wilson Nantucket</h3>
+          <span class="entry-date">Jun 2022 &ndash; Aug 2023</span>
+        </div>
+        <p class="entry-role">Sales Associate &middot; Nantucket, MA</p>
+        <ul>
+          <li>Supported an average of 250 customers a day during peak season in Nantucket's central business district</li>
+          <li>Managed cash register operations, recordkeeping, and inventory alongside a seasonal team</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Joe's Pizza</h3>
+          <span class="entry-date">Aug 2023 &ndash; Dec 2024</span>
+        </div>
+        <p class="entry-role">Sales Associate &middot; Ann Arbor, MI</p>
+        <ul>
+          <li>Served close to 300 customers a night at Ann Arbor's most popular pizza restaurant</li>
+          <li>Managed the point-of-sale system to reduce wait times and streamline service</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="--border-color:#E5A488;">
+    <div class="card-inner">
+      <h2>Leadership &amp; Activities</h2>
+
+      <div class="chip-group">
+        <div class="chip-row">
+          <span class="chip">One Love Foundation (UM &ndash; Vice President)</span>
+          <span class="chip">Reach Consulting Group</span>
+          <span class="chip">Association of Latino Professionals for America</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="--border-color:#C79A3B;">
+    <div class="card-inner">
+      <h2>Skills &amp; Interests</h2>
+
+      <div class="chip-group">
+        <h4>Technical</h4>
+        <div class="chip-row">
+          <span class="chip">Python (Pandas, NumPy, Seaborn, Matplotlib)</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Excel</span>
+          <span class="chip">Salesforce</span>
+          <span class="chip">Dun &amp; Bradstreet</span>
+        </div>
+      </div>
+      <div class="chip-group">
+        <h4>Off the Clock</h4>
+        <div class="chip-row">
+          <span class="chip">Artist</span>
+          <span class="chip">Line dancer</span>
+          <span class="chip">Avid walker</span>
+          <span class="chip">Sci-fi buff</span>
+          <span class="chip">Fish enthusiast</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="plate">The Portfolio of &middot; Helen C. Sidon &middot; MMXXVI</span><br>
+    <span class="contact"><a href="mailto:hsidon@umich.edu">hsidon@umich.edu</a></span>
+  </footer>
+
+</div>
+
+</body>
+</html>
